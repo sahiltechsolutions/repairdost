@@ -1,0 +1,319 @@
+import { useState } from 'react';
+
+export default function RepairServiceUI() {
+  const services = [
+    {
+      title: 'Washing Machine',
+      icon: '🧺',
+      issues: ['Not Starting', 'Water Leakage', 'Drum Not Spinning', 'Noise Issue', 'Other'],
+    },
+    {
+      title: 'Air Conditioner',
+      icon: '❄️',
+      issues: ['No Cooling', 'Water Leakage', 'Bad Smell', 'Strange Noise', 'Other'],
+    },
+    {
+      title: 'Water Purifier',
+      icon: '💧',
+      issues: ['Water Not Coming', 'Filter Issue', 'Leakage', 'Bad Taste', 'Other'],
+    },
+    {
+      title: 'Microwave',
+      icon: '🔥',
+      issues: ['Not Heating', 'Button Not Working', 'Spark Issue', 'Door Problem', 'Other'],
+    },
+    {
+      title: 'Refrigerator',
+      icon: '🧊',
+      issues: ['Not Cooling', 'Ice Problem', 'Water Leakage', 'Compressor Issue', 'Other'],
+    },
+    {
+      title: 'Television',
+      icon: '📺',
+      issues: ['No Display', 'Sound Problem', 'Remote Issue', 'Screen Damage', 'Other'],
+    },
+  ];
+
+  const [step, setStep] = useState(1);
+  const [selectedService, setSelectedService] = useState(null);
+  const [selectedIssue, setSelectedIssue] = useState('');
+  const [customIssue, setCustomIssue] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    address: '',
+  });
+
+  const handleWhatsApp = () => {
+    const message = `Hello, I need repair service.%0A%0AService: ${selectedService.title}%0AIssue: ${selectedIssue === 'Other' ? customIssue : selectedIssue}%0AName: ${formData.name}%0APhone: ${formData.phone}%0AAddress: ${formData.address}`;
+
+    window.open(`https://wa.me/917204458256?text=${message}`, '_blank');
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white to-gray-100 text-black">
+      {/* Navbar */}
+      <nav className="flex items-center justify-between px-6 py-5 border-b border-gray-200 bg-white sticky top-0 z-50">
+        <h1 className="text-3xl font-black">FixKar</h1>
+
+        <button className="bg-black text-white px-5 py-3 rounded-2xl hover:scale-105 transition-all duration-300">
+          Call Now
+        </button>
+      </nav>
+
+      {/* Hero */}
+      <section className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p className="text-blue-600 font-bold mb-4 tracking-wide uppercase">
+            Doorstep Appliance Repair
+          </p>
+
+          <h1 className="text-5xl md:text-7xl font-black leading-tight">
+            Fast & Trusted
+            <br />
+            Home Repairs.
+          </h1>
+
+          <p className="text-gray-600 mt-6 text-lg leading-relaxed max-w-xl">
+            Get expert repair service for AC, Washing Machine, Refrigerator,
+            RO, Microwave and more at your doorstep.
+          </p>
+
+          <div className="flex flex-wrap gap-4 mt-8">
+            <button
+              onClick={() => {
+                document
+                  .getElementById('booking-section')
+                  ?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="bg-black text-white px-8 py-4 rounded-2xl text-lg font-semibold hover:scale-105 transition-all"
+            >
+              Book Repair
+            </button>
+
+            <button
+              onClick={() => window.open('https://wa.me/917204458256')}
+              className="border-2 border-black px-8 py-4 rounded-2xl text-lg font-semibold hover:bg-black hover:text-white transition-all"
+            >
+              WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div className="bg-white p-8 rounded-[35px] shadow-2xl border border-gray-100">
+          <img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop"
+            alt="Repair"
+            className="rounded-3xl h-[400px] w-full object-cover"
+          />
+        </div>
+      </section>
+
+      {/* Booking Section */}
+      <section
+        id="booking-section"
+        className="max-w-6xl mx-auto px-6 py-20"
+      >
+        <div className="text-center mb-14">
+          <h2 className="text-5xl font-black mb-4">Book Your Repair</h2>
+          <p className="text-gray-600 text-lg">
+            Simple step-by-step booking experience.
+          </p>
+        </div>
+
+        {/* Step 1 */}
+        {step === 1 && (
+          <div>
+            <h3 className="text-3xl font-bold mb-8 text-center">
+              What needs repair?
+            </h3>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {services.map((service) => (
+                <div
+                  key={service.title}
+                  onClick={() => {
+                    setSelectedService(service);
+                    setStep(2);
+                  }}
+                  className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl cursor-pointer transition-all hover:-translate-y-2 border border-gray-100"
+                >
+                  <div className="text-6xl mb-5">{service.icon}</div>
+                  <h3 className="text-2xl font-bold">{service.title}</h3>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Step 2 */}
+        {step === 2 && selectedService && (
+          <div>
+            <button
+              onClick={() => setStep(1)}
+              className="mb-8 text-gray-600"
+            >
+              ← Back
+            </button>
+
+            <h3 className="text-3xl font-bold mb-8 text-center">
+              What issue are you facing?
+            </h3>
+
+            <div className="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+              {selectedService.issues.map((issue) => (
+                <div
+                  key={issue}
+                  onClick={() => {
+                    setSelectedIssue(issue);
+                    setStep(3);
+                  }}
+                  className="bg-white rounded-2xl p-6 shadow hover:shadow-xl cursor-pointer transition-all border border-gray-100 text-xl font-semibold"
+                >
+                  {issue}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Step 3 */}
+        {step === 3 && (
+          <div className="max-w-2xl mx-auto bg-white rounded-[35px] shadow-2xl p-10 border border-gray-100">
+            <button
+              onClick={() => setStep(2)}
+              className="mb-8 text-gray-600"
+            >
+              ← Back
+            </button>
+
+            <h3 className="text-4xl font-black mb-8 text-center">
+              Enter Your Details
+            </h3>
+
+            <div className="space-y-5">
+              <input
+                type="text"
+                placeholder="Your Name"
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+                className="w-full p-4 rounded-2xl border border-gray-300 outline-none text-lg"
+              />
+
+              <input
+                type="text"
+                placeholder="Phone Number"
+                value={formData.phone}
+                onChange={(e) =>
+                  setFormData({ ...formData, phone: e.target.value })
+                }
+                className="w-full p-4 rounded-2xl border border-gray-300 outline-none text-lg"
+              />
+
+              {selectedIssue === 'Other' && (
+                <textarea
+                  placeholder="Describe Your Problem"
+                  value={customIssue}
+                  onChange={(e) => setCustomIssue(e.target.value)}
+                  className="w-full p-4 rounded-2xl border border-gray-300 outline-none text-lg h-28"
+                />
+              )}
+
+              <textarea
+                placeholder="Address"
+                value={formData.address}
+                onChange={(e) =>
+                  setFormData({ ...formData, address: e.target.value })
+                }
+                className="w-full p-4 rounded-2xl border border-gray-300 outline-none text-lg h-32"
+              />
+
+              <button
+                onClick={() => {
+                  if (
+                    !formData.name ||
+                    !formData.phone ||
+                    !formData.address
+                  ) {
+                    alert('Please fill all fields');
+                    return;
+                  }
+
+                  handleWhatsApp();
+                  setStep(4);
+                }}
+                className="w-full bg-black text-white py-5 rounded-2xl text-xl font-bold hover:scale-[1.02] transition-all"
+              >
+                Submit Request
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Success */}
+        {step === 4 && (
+          <div className="max-w-2xl mx-auto bg-green-50 border border-green-200 rounded-[35px] p-14 text-center shadow-xl">
+            <div className="text-7xl mb-6">✅</div>
+
+            <h2 className="text-4xl font-black mb-4">
+              Request Submitted
+            </h2>
+
+            <p className="text-gray-700 text-lg mb-8">
+              Technician will contact you shortly.
+            </p>
+
+            <button
+              onClick={() => {
+                setStep(1);
+                setSelectedIssue('');
+                setSelectedService(null);
+                setFormData({
+                  name: '',
+                  phone: '',
+                  address: '',
+                });
+              }}
+              className="bg-black text-white px-8 py-4 rounded-2xl text-lg font-bold"
+            >
+              Book Another Service
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black text-white py-12 mt-20">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+          <div>
+            <h2 className="text-3xl font-black mb-4">FixKar</h2>
+            <p className="text-gray-400 leading-relaxed">
+              Trusted doorstep repair service for all home appliances.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-bold mb-4">Services</h3>
+            <ul className="space-y-2 text-gray-400">
+              <li>AC Repair</li>
+              <li>RO Service</li>
+              <li>Microwave Repair</li>
+              <li>Washing Machine Repair</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-bold mb-4">Contact</h3>
+            <ul className="space-y-2 text-gray-400">
+              <li>+91 99999 99999</li>
+              <li>support@fixkar.com</li>
+              <li>Bangalore, India</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
