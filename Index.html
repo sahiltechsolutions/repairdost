@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FixKar - Repair Service</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f4f7fb;
+color:#111;
+overflow-x:hidden;
+}
+
+nav{
+width:100%;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 2px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+}
+
+.call-btn{
+background:black;
+color:white;
+padding:14px 22px;
+border:none;
+border-radius:18px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.call-btn:hover{
+transform:scale(1.05);
+}
+
+.hero{
+padding:80px 7%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.hero-text small{
+color:#2563eb;
+font-weight:700;
+letter-spacing:2px;
+}
+
+.hero-text h1{
+font-size:70px;
+line-height:1.1;
+margin-top:15px;
+font-weight:800;
+}
+
+.hero-text p{
+margin-top:20px;
+font-size:18px;
+color:#555;
+line-height:1.7;
+max-width:600px;
+}
+
+.hero-buttons{
+margin-top:35px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.black-btn{
+background:black;
+color:white;
+padding:18px 32px;
+border:none;
+border-radius:22px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.black-btn:hover{
+transform:scale(1.05);
+}
+
+.outline-btn{
+background:transparent;
+border:2px solid black;
+padding:18px 32px;
+border-radius:22px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.outline-btn:hover{
+background:black;
+color:white;
+}
+
+.hero-image{
+background:white;
+padding:20px;
+border-radius:35px;
+box-shadow:0 10px 40px rgba(0,0,0,0.08);
+}
+
+.hero-image img{
+width:100%;
+height:450px;
+object-fit:cover;
+border-radius:30px;
+}
+
+.section{
+padding:100px 7%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:55px;
+font-weight:800;
+}
+
+.section-title p{
+margin-top:10px;
+color:#666;
+font-size:18px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.service-card{
+background:white;
+padding:40px 30px;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+border:1px solid #eee;
+}
+
+.service-card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+.service-icon{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.service-card h3{
+font-size:28px;
+font-weight:700;
+}
+
+.issues{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+.issue-card{
+background:white;
+padding:25px;
+border-radius:22px;
+cursor:pointer;
+font-size:20px;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+border:1px solid #eee;
+}
+
+.issue-card:hover{
+transform:scale(1.03);
+}
+
+.form-box{
+max-width:750px;
+margin:auto;
+background:white;
+padding:50px;
+border-radius:35px;
+box-shadow:0 15px 50px rgba(0,0,0,0.08);
+}
+
+.form-box h3{
+font-size:42px;
+margin-bottom:30px;
+text-align:center;
+font-weight:800;
+}
+
+.input-box{
+width:100%;
+padding:18px;
+border-radius:20px;
+border:1px solid #ddd;
+margin-bottom:18px;
+font-size:17px;
+outline:none;
+}
+
+textarea{
+resize:none;
+}
+
+.submit-btn{
+width:100%;
+background:black;
+color:white;
+padding:20px;
+border:none;
+border-radius:22px;
+font-size:20px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+.submit-btn:hover{
+transform:scale(1.02);
+}
+
+.back-btn{
+margin-bottom:30px;
+background:none;
+border:none;
+font-size:17px;
+cursor:pointer;
+color:#555;
+}
+
+.success-box{
+max-width:700px;
+margin:auto;
+background:#ecfdf3;
+padding:60px;
+border-radius:35px;
+text-align:center;
+border:2px solid #b7f7ce;
+}
+
+.success-box h2{
+font-size:48px;
+margin-top:20px;
+}
+
+.success-box p{
+margin-top:15px;
+font-size:20px;
+color:#555;
+}
+
+.success-box button{
+margin-top:30px;
+}
+
+footer{
+background:black;
+color:white;
+padding:70px 7%;
+margin-top:80px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+.footer-grid h3{
+margin-bottom:20px;
+font-size:25px;
+}
+
+.footer-grid p,
+.footer-grid li{
+color:#aaa;
+line-height:1.8;
+list-style:none;
+}
+
+.popup{
+position:fixed;
+top:30px;
+right:-400px;
+background:#22c55e;
+color:white;
+padding:18px 25px;
+border-radius:18px;
+font-weight:600;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+transition:0.4s;
+z-index:9999;
+}
+
+.popup.show{
+right:30px;
+}
+
+.hidden{
+display:none;
+}
+
+@media(max-width:900px){
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.hero-text h1{
+font-size:50px;
+}
+
+.section-title h2{
+font-size:40px;
+}
+
+.form-box{
+padding:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="popup" id="popup">
+Request Submitted Successfully ✅
+</div>
+
+<nav>
+
+<div class="logo">
+FixKar
+</div>
+
+<button class="call-btn" onclick="window.location.href='tel:+917204458256'">
+Call Now
+</button>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<small>DOORSTEP APPLIANCE REPAIR</small>
+
+<h1>
+Fast & Trusted
+<br>
+Home Repairs.
+</h1>
+
+<p>
+Get expert repair service for AC, Washing Machine,
+Refrigerator, RO, Microwave and more at your doorstep.
+</p>
+
+<div class="hero-buttons">
+
+<button class="black-btn" onclick="scrollToBooking()">
+Book Repair
+</button>
+
+<button class="outline-btn" onclick="openWhatsApp()">
+WhatsApp
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<section class="section" id="booking-section">
+
+<div class="section-title">
+<h2>Book Your Repair</h2>
+<p>Simple step-by-step booking experience.</p>
+</div>
+
+<!-- STEP 1 -->
+
+<div id="step1">
+
+<h2 style="text-align:center;font-size:38px;margin-bottom:50px;">
+What needs repair?
+</h2>
+
+<div class="services" id="servicesContainer"></div>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div id="step2" class="hidden">
+
+<button class="back-btn" onclick="goToStep1()">
+← Back
+</button>
+
+<h2 style="text-align:center;font-size:38px;margin-bottom:50px;">
+What issue are you facing?
+</h2>
+
+<div class="issues" id="issuesContainer"></div>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div id="step3" class="hidden">
+
+<div class="form-box">
+
+<button class="back-btn" onclick="goToStep2()">
+← Back
+</button>
+
+<h3>Enter Your Details</h3>
+
+<input type="text" id="name" class="input-box" placeholder="Your Name">
+
+<input type="text" id="phone" class="input-box" placeholder="Phone Number">
+
+<textarea id="customIssue" class="input-box hidden" placeholder="Describe Your Problem" rows="5"></textarea>
+
+<textarea id="address" class="input-box" placeholder="Address" rows="6"></textarea>
+
+<button class="submit-btn" onclick="submitRequest()">
+Submit Request
+</button>
+
+</div>
+
+</div>
+
+<!-- STEP 4 -->
+
+<div id="step4" class="hidden">
+
+<div class="success-box">
+
+<div style="font-size:90px;">
+✅
+</div>
+
+<h2>Request Submitted</h2>
+
+<p>
+Technician will contact you shortly.
+</p>
+
+<button class="black-btn" onclick="resetBooking()">
+Book Another Service
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h3>FixKar</h3>
+
+<p>
+Trusted doorstep repair service for all home appliances.
+</p>
+
+</div>
+
+<div>
+
+<h3>Services</h3>
+
+<ul>
+<li>AC Repair</li>
+<li>RO Service</li>
+<li>Microwave Repair</li>
+<li>Washing Machine Repair</li>
+</ul>
+
+</div>
+
+<div>
+
+<h3>Contact</h3>
+
+<ul>
+<li>+91 7204458256</li>
+<li>support@fixkar.com</li>
+<li>Bangalore, India</li>
+</ul>
+
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+const whatsappNumber = "917204458256";
+
+const services = [
+
+{
+title:"Washing Machine",
+icon:"🧺",
+issues:["Not Starting","Water Leakage","Drum Not Spinning","Noise Issue","Other"]
+},
+
+{
+title:"Air Conditioner",
+icon:"❄️",
+issues:["No Cooling","Water Leakage","Bad Smell","Strange Noise","Other"]
+},
+
+{
+title:"Water Purifier",
+icon:"💧",
+issues:["Water Not Coming","Filter Issue","Leakage","Bad Taste","Other"]
+},
+
+{
+title:"Microwave",
+icon:"🔥",
+issues:["Not Heating","Button Not Working","Spark Issue","Door Problem","Other"]
+},
+
+{
+title:"Refrigerator",
+icon:"🧊",
+issues:["Not Cooling","Ice Problem","Water Leakage","Compressor Issue","Other"]
+},
+
+{
+title:"Television",
+icon:"📺",
+issues:["No Display","Sound Problem","Remote Issue","Screen Damage","Other"]
+}
+
+];
+
+const servicesContainer =
+document.getElementById("servicesContainer");
+
+const issuesContainer =
+document.getElementById("issuesContainer");
+
+let selectedService = null;
+let selectedIssue = "";
+
+services.forEach((service)=>{
+
+servicesContainer.innerHTML += `
+
+<div class="service-card"
+onclick="selectService('${service.title}')">
+
+<div class="service-icon">
+${service.icon}
+</div>
+
+<h3>
+${service.title}
+</h3>
+
+</div>
+
+`;
+
+});
+
+function selectService(title){
+
+selectedService =
+services.find(service => service.title === title);
+
+document.getElementById("step1").classList.add("hidden");
+document.getElementById("step2").classList.remove("hidden");
+
+issuesContainer.innerHTML = "";
+
+selectedService.issues.forEach((issue)=>{
+
+issuesContainer.innerHTML += `
+
+<div class="issue-card"
+onclick="selectIssue('${issue}')">
+
+${issue}
+
+</div>
+
+`;
+
+});
+
+}
+
+function selectIssue(issue){
+
+selectedIssue = issue;
+
+document.getElementById("step2").classList.add("hidden");
+document.getElementById("step3").classList.remove("hidden");
+
+if(issue === "Other"){
+document.getElementById("customIssue").classList.remove("hidden");
+}else{
+document.getElementById("customIssue").classList.add("hidden");
+}
+
+}
+
+function submitRequest(){
+
+const name =
+document.getElementById("name").value;
+
+const phone =
+document.getElementById("phone").value;
+
+const address =
+document.getElementById("address").value;
+
+const customIssue =
+document.getElementById("customIssue").value;
+
+if(!name || !phone || !address){
+
+alert("Please fill all fields");
+
+return;
+
+}
+
+const finalIssue =
+selectedIssue === "Other"
+? customIssue
+: selectedIssue;
+
+const message = `Hello, I need repair service.
+
+Service: ${selectedService.title}
+
+Issue: ${finalIssue}
+
+Name: ${name}
+
+Phone: ${phone}
+
+Address: ${address}`;
+
+showPopup();
+
+window.open(
+`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+"_blank"
+);
+
+document.getElementById("step3").classList.add("hidden");
+document.getElementById("step4").classList.remove("hidden");
+
+}
+
+function showPopup(){
+
+const popup =
+document.getElementById("popup");
+
+popup.classList.add("show");
+
+setTimeout(()=>{
+popup.classList.remove("show");
+},3000);
+
+}
+
+function goToStep1(){
+
+document.getElementById("step2").classList.add("hidden");
+document.getElementById("step1").classList.remove("hidden");
+
+}
+
+function goToStep2(){
+
+document.getElementById("step3").classList.add("hidden");
+document.getElementById("step2").classList.remove("hidden");
+
+}
+
+function resetBooking(){
+
+document.getElementById("step4").classList.add("hidden");
+document.getElementById("step1").classList.remove("hidden");
+
+document.getElementById("name").value = "";
+document.getElementById("phone").value = "";
+document.getElementById("address").value = "";
+document.getElementById("customIssue").value = "";
+
+}
+
+function scrollToBooking(){
+
+document.getElementById("booking-section")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function openWhatsApp(){
+
+window.open(
+"https://wa.me/917204458256",
+"_blank"
+);
+
+}
+
+</script>
+
+</body>
+  </html>
